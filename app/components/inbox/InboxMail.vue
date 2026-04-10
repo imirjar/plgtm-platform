@@ -84,7 +84,7 @@ function onSubmit() {
     <div class="flex flex-col sm:flex-row justify-between gap-1 p-4 sm:px-6 border-b border-default">
       <div class="flex items-start gap-4 sm:my-1.5">
         <UAvatar
-          v-bind="mail.from.avatar"
+          v-bind="mail.from.logo_path"
           :alt="mail.from.name"
           size="3xl"
         />
@@ -94,7 +94,7 @@ function onSubmit() {
             {{ mail.from.name }}
           </p>
           <p class="text-muted">
-            {{ mail.from.email }}
+            {{ mail.from.description }}
           </p>
         </div>
       </div>
@@ -116,7 +116,7 @@ function onSubmit() {
           <UIcon name="i-lucide-reply" class="size-5" />
 
           <span class="text-sm truncate">
-            Reply to {{ mail.from.name }} ({{ mail.from.email }})
+            Reply to {{ mail.from.name }} ({{ mail.from.description }})
           </span>
         </template>
 

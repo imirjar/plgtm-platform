@@ -25,7 +25,7 @@ const { data: notifications } = await useFetch<Notification[]>('/api/notificatio
           inset
         >
           <UAvatar
-            v-bind="notification.sender.avatar"
+            v-bind="notification.sender.logo_path"
             :alt="notification.sender.name"
             size="md"
           />

@@ -22,9 +22,9 @@ const links = [[{
     open.value = false
   }
 }, {
-  label: 'Customers',
+  label: 'Courses',
   icon: 'i-lucide-users',
-  to: '/customers',
+  to: '/courses',
   onSelect: () => {
     open.value = false
   }

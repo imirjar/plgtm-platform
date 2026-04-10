@@ -1,21 +1,21 @@
 import type { AvatarProps } from '@nuxt/ui'
 
-export type UserStatus = 'subscribed' | 'unsubscribed' | 'bounced'
+export type CourseStatus = 'subscribed' | 'unsubscribed' | 'bounced'
 export type SaleStatus = 'paid' | 'failed' | 'refunded'
 
-export interface User {
+export interface Course {
   id: number
   name: string
-  email: string
-  avatar?: AvatarProps
-  status: UserStatus
+  description: string
+  logo_path?: AvatarProps
+  status: CourseStatus
   location: string
 }
 
 export interface Mail {
   id: number
   unread?: boolean
-  from: User
+  from: Course
   subject: string
   body: string
   date: string
@@ -47,7 +47,7 @@ export interface Sale {
 export interface Notification {
   id: number
   unread?: boolean
-  sender: User
+  sender: Course
   body: string
   date: string
 }

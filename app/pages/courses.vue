@@ -3,7 +3,7 @@ import type { TableColumn } from '@nuxt/ui'
 import { upperFirst } from 'scule'
 import { getPaginationRowModel } from '@tanstack/table-core'
 import type { Row } from '@tanstack/table-core'
-import type { User } from '~/types'
+import type { Course } from '~/types'
 
 const UAvatar = resolveComponent('UAvatar')
 const UButton = resolveComponent('UButton')
@@ -15,17 +15,17 @@ const toast = useToast()
 const table = useTemplateRef('table')
 
 const columnFilters = ref([{
-  id: 'email',
+  id: 'name',
   value: ''
 }])
 const columnVisibility = ref()
 const rowSelection = ref({ 1: true })
 
-const { data, status } = await useFetch<User[]>('/api/customers', {
+const { data, status } = await useFetch<Course[]>('/api/courses', {
   lazy: true
 })
 
-function getRowItems(row: Row<User>) {
+function getRowItems(row: Row<Course>) {
   return [
     {
       type: 'label',
@@ -70,7 +70,7 @@ function getRowItems(row: Row<User>) {
   ]
 }
 
-const columns: TableColumn<User>[] = [
+const columns: TableColumn<Course>[] = [
   {
     id: 'select',
     header: ({ table }) =>
@@ -99,7 +99,7 @@ const columns: TableColumn<User>[] = [
     cell: ({ row }) => {
       return h('div', { class: 'flex items-center gap-3' }, [
         h(UAvatar, {
-          ...row.original.avatar,
+          ...row.original.logo_path,
           size: 'lg'
         }),
         h('div', undefined, [
@@ -110,45 +110,53 @@ const columns: TableColumn<User>[] = [
     }
   },
   {
-    accessorKey: 'email',
-    header: ({ column }) => {
-      const isSorted = column.getIsSorted()
+    accessorKey: 'description',
+    header: 'Description',
+  },
+   {
+    accessorKey: 'updated',
+    header: 'Updated',
+  },
+  // {
+  //   accessorKey: 'email',
+  //   header: ({ column }) => {
+  //     const isSorted = column.getIsSorted()
 
-      return h(UButton, {
-        color: 'neutral',
-        variant: 'ghost',
-        label: 'Email',
-        icon: isSorted
-          ? isSorted === 'asc'
-            ? 'i-lucide-arrow-up-narrow-wide'
-            : 'i-lucide-arrow-down-wide-narrow'
-          : 'i-lucide-arrow-up-down',
-        class: '-mx-2.5',
-        onClick: () => column.toggleSorting(column.getIsSorted() === 'asc')
-      })
-    }
-  },
-  {
-    accessorKey: 'location',
-    header: 'Location',
-    cell: ({ row }) => row.original.location
-  },
-  {
-    accessorKey: 'status',
-    header: 'Status',
-    filterFn: 'equals',
-    cell: ({ row }) => {
-      const color = {
-        subscribed: 'success' as const,
-        unsubscribed: 'error' as const,
-        bounced: 'warning' as const
-      }[row.original.status]
+  //     return h(UButton, {
+  //       color: 'neutral',
+  //       variant: 'ghost',
+  //       label: 'Email',
+  //       icon: isSorted
+  //         ? isSorted === 'asc'
+  //           ? 'i-lucide-arrow-up-narrow-wide'
+  //           : 'i-lucide-arrow-down-wide-narrow'
+  //         : 'i-lucide-arrow-up-down',
+  //       class: '-mx-2.5',
+  //       onClick: () => column.toggleSorting(column.getIsSorted() === 'asc')
+  //     })
+  //   }
+  // },
+  // {
+  //   accessorKey: 'location',
+  //   header: 'Location',
+  //   cell: ({ row }) => row.original.location
+  // },
+  // {
+  //   accessorKey: 'status',
+  //   header: 'Status',
+  //   filterFn: 'equals',
+  //   cell: ({ row }) => {
+  //     const color = {
+  //       subscribed: 'success' as const,
+  //       unsubscribed: 'error' as const,
+  //       bounced: 'warning' as const
+  //     }[row.original.status]
 
-      return h(UBadge, { class: 'capitalize', variant: 'subtle', color }, () =>
-        row.original.status
-      )
-    }
-  },
+  //     return h(UBadge, { class: 'capitalize', variant: 'subtle', color }, () =>
+  //       row.original.status
+  //     )
+  //   }
+  // },
   {
     id: 'actions',
     cell: ({ row }) => {
@@ -207,15 +215,15 @@ const pagination = ref({
 </script>
 
 <template>
-  <UDashboardPanel id="customers">
+  <UDashboardPanel id="courses">
     <template #header>
-      <UDashboardNavbar title="Customers">
+      <UDashboardNavbar title="Courses">
         <template #leading>
           <UDashboardSidebarCollapse />
         </template>
 
         <template #right>
-          <CustomersAddModal />
+          <CoursesAddModal />
         </template>
       </UDashboardNavbar>
     </template>
@@ -230,7 +238,7 @@ const pagination = ref({
         />
 
         <div class="flex flex-wrap items-center gap-1.5">
-          <CustomersDeleteModal :count="table?.tableApi?.getFilteredSelectedRowModel().rows.length">
+          <CoursesDeleteModal :count="table?.tableApi?.getFilteredSelectedRowModel().rows.length">
             <UButton
               v-if="table?.tableApi?.getFilteredSelectedRowModel().rows.length"
               label="Delete"
@@ -244,7 +252,7 @@ const pagination = ref({
                 </UKbd>
               </template>
             </UButton>
-          </CustomersDeleteModal>
+          </CoursesDeleteModal>
 
           <USelect
             v-model="statusFilter"
